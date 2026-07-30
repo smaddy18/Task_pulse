@@ -29,7 +29,7 @@ class ProjetMember(db.Model):
     __tablename__ = "project_members"
 
     user_id = db.Column(db.Integer, db.ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
-    project_id = db.Column(db.Integer, db.ForeingKey("projects.id", ondelete="CASCADE"), primary_key=True)
+    project_id = db.Column(db.Integer, db.ForeignKey("projects.id", ondelete="CASCADE"), primary_key=True)
     role = db.Column(db.Enum(Role), default=Role.member, nullable=False)
     joined_at = db.Column(db.DateTime, default=datetime.now())
 
@@ -72,10 +72,10 @@ class Task(db.Model):
     title = db.Column(db.String(150), nullable=False)
     description = db.Column(db.Text, nullable=True)
     status = db.Column(db.Enum(Status), default=Status.todo, nullable=False)
-    priority = db.Column(db.Enum(Priority), default=Priority.medium, nullalbe=False)
+    priority = db.Column(db.Enum(Priority), default=Priority.medium, nullable=False)
     due_date = db.Column(db.DateTime, nullable=True)
     created_at = db.Column(db.DateTime, default=datetime.now())
 
     # Clés étrangères
     project_id = db.Column(db.Integer, db.ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
-    assignee_id = db.Column(db.Integer, db.ForeignKey("users.id"), ondelete="SET NULL", nullalbe=True)
+    assignee_id = db.Column(db.Integer, db.ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
