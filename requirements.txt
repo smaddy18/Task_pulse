@@ -2,6 +2,9 @@ flask
 flask-restful
 flask-sqlalchemy
 flask-marshmallow
+marshmallow-sqlalchemy
 flask-migrate
 psycopg2-binary
 python-dotenv
+flasgger
+apispec

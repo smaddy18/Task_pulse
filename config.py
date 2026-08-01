@@ -1,6 +1,7 @@
 import os
 from datetime import timedelta
 from dotenv import load_dotenv
+from urllib.parse import quote_plus
 
 # Charge les variables du fichier .env dans l'environnement du système
 load_dotenv()
@@ -15,7 +16,7 @@ class Config:
 
     # Réconstitution dynamique de l'URL PostgreSQL
     DB_USER = os.getenv("DB_USER")
-    DB_PASSWORD = os.getenv("DB_PASSWORD")
+    DB_PASSWORD = quote_plus(os.getenv("DB_PASSWORD", ""))
     DB_HOST = os.getenv("DB_HOST", "127.0.0.1")
     DB_PORT = os.getenv("DB_PORT", "5432")
     DB_NAME = os.getenv("DB_NAME")

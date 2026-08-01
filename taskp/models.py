@@ -1,12 +1,9 @@
 import enum
 from datetime import datetime
 from flask_sqlalchemy import SQLAlchemy
-from sqlalchemy.orm import DeclarativeBase
+from .extensions import db
+# from sqlalchemy.orm import declarative_base #DeclarativeBase
 
-class Base(DeclarativeBase):
-    pass
-
-db = SQLAlchemy(model_class=Base)
 
 # Définir les différents Rôles
 class Role(enum.Enum):
@@ -25,7 +22,7 @@ class Priority(enum.Enum):
     high = 2
 
 # Table d'association / Membres du projet (Relation N-N avec attribut)
-class ProjetMember(db.Model):
+class ProjectMember(db.Model):
     __tablename__ = "project_members"
 
     user_id = db.Column(db.Integer, db.ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
