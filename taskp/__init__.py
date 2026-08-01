@@ -29,6 +29,9 @@ def create_app(config_name=None):
     from taskp.api.users import users_bp
     app.register_blueprint(users_bp)
 
+    from taskp.api.tasks import tasks_bp
+    app.register_blueprint(tasks_bp)
+
 
     # Enregistrement de swagger
     swagger.init_app(app)

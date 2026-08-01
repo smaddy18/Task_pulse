@@ -1,6 +1,6 @@
 from marshmallow import fields
 from .extensions import ma
-from .models import Project, User
+from .models import Project, User, Task
 
 class ProjectSchema(ma.SQLAlchemyAutoSchema):
 
@@ -21,3 +21,9 @@ class UserSchema(ma.SQLAlchemyAutoSchema):
 
         # On n'expose jamais le hash dans le json de sortie
         dump_only = ("id", "created_at")
+
+class TaskSchema(ma.SQLAlchemyAutoSchema):
+
+    class Meta:
+        model = Task
+        load_instance = True
