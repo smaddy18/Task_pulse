@@ -26,10 +26,13 @@ def create_app(config_name=None):
     from taskp.api.projects import projects_bp
     app.register_blueprint(projects_bp)
 
+    from taskp.api.users import users_bp
+    app.register_blueprint(users_bp)
+
 
     # Enregistrement de swagger
     swagger.init_app(app)
-    
+
 
     @app.route("/")
     def index():
