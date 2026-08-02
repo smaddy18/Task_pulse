@@ -1,6 +1,7 @@
-from marshmallow import fields
+from marshmallow import fields, EXCLUDE
 from .extensions import ma
 from .models import Project, User, Task
+from taskp.models import Status, Priority
 
 class ProjectSchema(ma.SQLAlchemyAutoSchema):
 
@@ -24,6 +25,12 @@ class UserSchema(ma.SQLAlchemyAutoSchema):
 
 class TaskSchema(ma.SQLAlchemyAutoSchema):
 
+    status = fields.Enum(Status, by_value=False)
+    priority = fields.Enum(Priority, by_value=False)
+
     class Meta:
         model = Task
         load_instance = True
+        dump_only = ("id", "created_at")
+        unknown = EXCLUDE # Ignore id et created_at si envoyé par erreur
+        include_fk = True # Permet à Marshmallow d'inclure project_id et assignee_id
