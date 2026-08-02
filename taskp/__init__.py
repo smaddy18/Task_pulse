@@ -1,7 +1,7 @@
 import os
 from flask import Flask
 from config import config_by_name
-from taskp.extensions import db, ma, migrate, swagger
+from taskp.extensions import db, ma, migrate, swagger, jwt
 
 
 def create_app(config_name=None):
@@ -20,6 +20,7 @@ def create_app(config_name=None):
     db.init_app(app)
     ma.init_app(app)
     migrate.init_app(app, db)
+    jwt.init_app(app)
     
 
     # Enregistrement des Blueprints

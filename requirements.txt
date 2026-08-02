@@ -6,5 +6,7 @@ marshmallow-sqlalchemy
 flask-migrate
 psycopg2-binary
 python-dotenv
+flask-jwt-extended
+
 flasgger
 apispec

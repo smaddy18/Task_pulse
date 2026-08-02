@@ -1,9 +1,9 @@
 from flask import request
 from flask_restful import Resource
 from marshmallow import ValidationError
-from taskp.models import Project
+from taskp.models import Project, User, ProjectMember, Role
 from taskp.extensions import db
-from taskp.schemas import ProjectSchema
+from taskp.schemas import ProjectSchema, ProjectMemberSchema
 
 
 # Définition des ressources (endpoints)
@@ -94,3 +94,56 @@ class ProjectItemResource(Resource):
         db.session.delete(project)
         db.session.commit()
         return "", 204
+
+# Les membres d'un projet
+class ProjectMemberListResource(Resource):
+
+    project_member_schema = ProjectMemberSchema()
+    project_members_schema = ProjectMemberSchema(many=True)
+
+    def get(self, project_id):
+        """
+        Récupérer la liste des membre d'un projet
+        """
+        project = Project.query.get_or_404(project_id)
+
+        # On sérialise la liste des membres liés à ce projet
+        return self.project_members_schema.dump(project.members), 200
+
+    def post(self, project_id):
+        """
+        Ajouter un membre à un projet (ou mettre à jour son rôle)
+        """
+        project = Project.query.get_or_404(project_id)
+        data = request.get_json()
+
+        user_id = data.get("user_id")
+        role_name = data.get("role", "member")
+
+        # Vérification si l'utilisateur existe
+        user = User.query.get_or_404(user_id)
+
+        # Vérification si l'utilisateur est DEJA membre de ce projet
+        existing_member = ProjectMember.query.filter_by(
+            project_id=project_id,
+            user_id=user_id
+        )
+
+        if existing_member:
+            # s'il existe déjà, on met à jour son rôle
+            existing_member.role = Role[role_name]
+            db.session.commit()
+            return self.project_member_schema.dump(existing_member), 200
+
+        # Sinon, création d'une nouvelle association
+        new_member = ProjectMember(
+            project_id=project.id,
+            user_id=user.id,
+            role=Role[role_name]
+        )
+
+        db.session.add(new_member)
+        db.session.commit()
+        return self.project_member_schema.dump(new_member), 201
+
+    

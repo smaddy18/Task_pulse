@@ -1,8 +1,9 @@
 from flask_sqlalchemy import SQLAlchemy
 from flask_marshmallow import Marshmallow
 from flask_migrate import Migrate
-from flasgger import Swagger
+from flask_jwt_extended import JWTManager
 from sqlalchemy.orm import declarative_base
+from flasgger import Swagger
 
 Base = declarative_base()
 
@@ -11,3 +12,4 @@ db = SQLAlchemy(model_class=Base)
 ma = Marshmallow()
 migrate = Migrate()
 swagger = Swagger()
+jwt = JWTManager()

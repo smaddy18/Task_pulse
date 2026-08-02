@@ -24,7 +24,8 @@ class Config:
     SQLALCHEMY_DATABASE_URI = f"postgresql+psycopg2://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
-    # Configuration JWT (ex: expiraiton des tokens)
+    # Configuration JWT
+    JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY", "cle_jwt_par_defaut_si_non_trouvée")
     JWT_ACCESS_TOKEN_EXPIRES = timedelta(hours=1)
 
 
